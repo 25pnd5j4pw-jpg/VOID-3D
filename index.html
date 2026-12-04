@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="VOID — Wear the future. An experimental 3D streetwear experience.">
+  <title>VOID — Wear the Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="webgl-fallback" class="webgl-fallback" hidden>
+    <span class="fallback-mark">VOID</span>
+    <p data-i18n="fallback">Your browser cannot display the 3D showroom. You can still explore the collection below.</p>
+  </div>
+  <canvas id="showroom" aria-label="Interactive 3D VOID fashion showroom"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="VOID home">VOID<span>®</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#collection" data-i18n="nav_collection">Collection</a>
+      <a href="#story" data-i18n="nav_story">Manifesto</a>
+      <button id="tour-button" class="nav-tour"><span class="live-dot"></span><span data-i18n="tour">Start tour</span></button>
+    </nav>
+    <div class="top-actions">
+      <button id="language-button" class="text-button" aria-label="Switch language">AR</button>
+      <button id="favorite-open" class="icon-button" aria-label="Open favorites">♡ <span id="favorite-count">0</span></button>
+      <button id="cart-open" class="cart-button"><span data-i18n="bag">Bag</span><span id="cart-count">0</span></button>
+      <button id="fullscreen-button" class="icon-button fullscreen-button" aria-label="Toggle fullscreen">⛶</button>
+    </div>
+  </header>
+
+  <div class="scene-label"><span class="label-index">01</span><span class="label-rule"></span><span data-i18n="scene_label">THE VOID SHOWROOM</span></div>
+  <div class="scroll-hint" id="scroll-hint"><span class="scroll-line"></span><span data-i18n="scroll">SCROLL TO EXPLORE</span></div>
+  <div class="progress-track"><span id="progress-bar"></span></div>
+  <div class="hero-copy" id="hero-copy">
+    <p class="eyebrow"><span class="live-dot"></span><span data-i18n="hero_eyebrow">COLLECTION 001 — 2070</span></p>
+    <h1>WEAR<br><em>THE FUTURE</em></h1>
+    <p class="hero-sub" data-i18n="hero_sub">A new uniform for the unknown.<br>Engineered for those who move ahead.</p>
+    <a class="outline-cta" href="#collection"><span data-i18n="explore">Explore the collection</span><span>↘</span></a>
+  </div>
+  <div class="hero-side-note"><span>25° 12' 00.0" N</span><span>55° 16' 00.0" E</span><span class="side-divider"></span><span>VOID / DXB</span></div>
+  <div class="object-hotspots" id="object-hotspots" aria-label="Products"></div>
+
+  <main>
+    <section class="scroll-section hero-section" id="home" data-scene="0">
+      <span class="screen-reader-only">VOID 3D showroom, scroll to explore</span>
+    </section>
+    <section class="scroll-section story-section" id="story" data-scene="1">
+      <div class="story-content">
+        <p class="eyebrow"><span class="live-dot"></span><span data-i18n="story_eyebrow">DESIGNED BEYOND NOW</span></p>
+        <h2>FORM<br>FOLLOWS<br><em>FUTURE.</em></h2>
+        <p class="story-text" data-i18n="story_text">We make considered essentials for the world that comes next. Elevated materials. Uncompromising silhouettes. Nothing superfluous.</p>
+        <span class="story-index">VOID® / 001</span>
+      </div>
+      <div class="story-coordinate">BUILT FOR THE IN-BETWEEN</div>
+    </section>
+    <section class="scroll-section collection-section" id="collection" data-scene="2">
+      <div class="collection-heading">
+        <div><p class="eyebrow"><span class="live-dot"></span><span data-i18n="collection_eyebrow">DROP 01 — LIMITED RELEASE</span></p><h2 data-i18n="collection_title">THE FIRST<br>TRANSMISSION.</h2></div>
+        <p class="collection-count">01 — 06<br><span data-i18n="collection_note">Six pieces. One direction.</span></p>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+      <footer class="site-footer"><span>VOID® 2070</span><span data-i18n="disclaimer">Concept store — no real purchases or payments.</span><a href="#home" data-i18n="back_top">Back to top ↑</a></footer>
+    </section>
+  </main>
+
+  <div class="viewer-overlay" id="viewer" aria-hidden="true">
+    <div class="viewer-interaction-layer" id="viewer-interaction"></div>
+    <button class="close-button" id="viewer-close" aria-label="Close product details">×</button>
+    <div class="viewer-heading"><span class="eyebrow" data-i18n="product_detail">PRODUCT / 3D VIEW</span><span class="viewer-rotate-hint" data-i18n="rotate_hint">DRAG TO ROTATE · SCROLL TO ZOOM</span></div>
+    <div class="viewer-instructions"><span>360°</span><span data-i18n="inspect">INSPECT THE FORM</span></div>
+    <div class="product-panel">
+      <p class="eyebrow"><span id="detail-code">V-01</span> / <span data-i18n="drop">DROP 01</span></p>
+      <h2 id="detail-name"></h2>
+      <p class="detail-price" id="detail-price"></p>
+      <p class="detail-description" id="detail-description"></p>
+      <div class="detail-row"><span data-i18n="color">COLOR</span><div id="color-options" class="color-options"></div></div>
+      <div class="detail-row"><span data-i18n="size">SIZE</span><div id="size-options" class="size-options"></div></div>
+      <div class="detail-row quantity-row"><span data-i18n="quantity">QUANTITY</span><div class="quantity-control"><button id="quantity-minus" aria-label="Decrease quantity">−</button><span id="quantity-value">1</span><button id="quantity-plus" aria-label="Increase quantity">+</button></div></div>
+      <div class="viewer-actions"><button class="solid-cta" id="add-to-bag"><span data-i18n="add_bag">Add to bag</span><span>↗</span></button><button class="favorite-toggle" id="detail-favorite" aria-label="Add to favorites">♡</button></div>
+      <button id="flip-shirt" class="flip-button">↻ <span data-i18n="view_back">View back</span></button>
+      <p class="fabric-note" id="fabric-note"></p>
+    </div>
+  </div>
+
+  <div class="drawer-scrim" id="drawer-scrim"></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow" data-i18n="your_selection">YOUR SELECTION</p><h2><span data-i18n="bag">Bag</span> <span id="drawer-count">(0)</span></h2></div><button class="close-button drawer-close" data-close-drawer aria-label="Close bag">×</button></div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-footer"><div class="subtotal"><span data-i18n="subtotal">Subtotal</span><strong id="subtotal-value">AED 0</strong></div><p data-i18n="shipping_note">Shipping and taxes calculated at checkout.</p><button class="solid-cta checkout-button" id="checkout-button"><span data-i18n="checkout">Continue to checkout</span><span>↗</span></button><span class="demo-note" data-i18n="demo_note">DEMO ONLY · NO PAYMENT TAKEN</span></div>
+  </aside>
+  <aside class="drawer favorites-drawer" id="favorites-drawer" aria-label="Favorites" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow" data-i18n="saved">SAVED FOR LATER</p><h2 data-i18n="favorites">Favorites</h2></div><button class="close-button drawer-close" data-close-drawer aria-label="Close favorites">×</button></div>
+    <div class="drawer-body" id="favorite-items"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="checkout-modal" id="checkout-modal" aria-hidden="true">
+    <div class="checkout-card"><button class="close-button" id="checkout-close" aria-label="Close checkout">×</button><span class="checkout-icon">✓</span><p class="eyebrow" data-i18n="demo_checkout">DEMO CHECKOUT</p><h2 data-i18n="checkout_title">You're in the future.</h2><p data-i18n="checkout_text">This is a design concept. No payment or personal information is collected.</p><button class="outline-cta" id="checkout-done"><span data-i18n="continue_exploring">Continue exploring</span><span>↗</span></button></div>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
